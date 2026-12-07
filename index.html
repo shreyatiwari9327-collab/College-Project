@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder - Career Guidance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>✦ PathFinder</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#careers">Careers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Find Your Perfect Career</h1>
+    <p>Explore career opportunities and plan your future.</p>
+    <a href="#careers" class="btn">Explore Careers</a>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>PathFinder helps students explore career options,
+    develop skills and make better decisions about their future.</p>
+</section>
+
+<section id="careers">
+  <h2>Career Options</h2>
+  <div class="filter-buttons" style="text-align: center; margin-bottom: 20px;">
+  <button onclick="filterCareers('all')" class="filter-btn active">All Branches</button>
+  <button onclick="filterCareers('cse')" class="filter-btn">CSE / IT</button>
+  <button onclick="filterCareers('core')" class="filter-btn">ECE / Core</button>
+  <button onclick="filterCareers('non-coding')" class="filter-btn">Design & Management</button>
+</div>
+  <div class="cards">
+
+    <div class="card" data-category="cse" onclick="openRoadmap('software')">
+      <h3>💻 Software Developer</h3>
+      <p>Develop websites and applications.</p>
+    </div>
+
+    <div class="card" data-category="cse" onclick="openRoadmap('data')">
+      <h3>🤖 AI Engineer</h3>
+      <p>Work with Artificial Intelligence.</p>
+    </div>
+
+    <div class="card" data-category="core" onclick="openRoadmap('medical')">
+      <h3>🩺 Healthcare Tech</h3>
+      <p>Combine technology with medical systems.</p>
+    </div>
+
+    <div class="card" data-category="non-coding" onclick="openRoadmap('business')">
+      <h3>📊 Business Manager</h3>
+      <p>Manage business operations.</p>
+    </div>
+
+    <div class="card" data-category="non-coding" onclick="openRoadmap('uiux')">
+      <h3>🎨 Graphic & UI/UX Designer</h3>
+      <p>Create creative designs.</p>
+    </div>
+
+    <div class="card" data-category="cse" onclick="openRoadmap('cyber')">
+      <h3>🔐 Cyber Security</h3>
+      <p>Protect systems and networks.</p>
+    </div>
+
+  </div>
+</section>
+<section id="quiz">
+  <h2>Find Your B.Tech Career Path</h2>
+  <p>Answer 2 quick questions to get a personalized roadmap:</p>
+
+  <div style="margin: 15px 0;">
+    <select id="branch">
+      <option value="">1. Select Your B.Tech Branch</option>
+      <option value="cse">CSE / IT / AI-DS</option>
+      <option value="ece">ECE / EE (Electronics)</option>
+      <option value="core">Mechanical / Civil / Other</option>
+    </select>
+
+    <select id="interest">
+      <option value="">2. Select Your Core Interest</option>
+      <option value="coding">Coding & Problem Solving</option>
+      <option value="data">AI, Data & Analytics</option>
+      <option value="security">Cyber Security & Networks</option>
+      <option value="creative">UI/UX Design & Creativity</option>
+      <option value="business">Management, MBA & Startups</option>
+    </select>
+  </div>
+
+  <button onclick="suggestCareer()">Get Career Roadmap</button>
+  <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+</section>
+<section id="checklist" style="padding: 40px 20px; text-align: center; background: #f8fafc;">
+  <h2>📋 B.Tech Placement Readiness Tracker</h2>
+  <p style="margin-bottom: 20px;">Track your preparation (Progress saves automatically!)</p>
+  
+  <div style="max-width: 450px; margin: auto; text-align: left; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+    <label style="display: block; margin: 10px 0; cursor: pointer;">
+      <input type="checkbox" class="prep-check" id="chk1" onchange="saveChecklist()"> Learn 1 Programming Language (C++ / Java / Python)
+    </label>
+    <label style="display: block; margin: 10px 0; cursor: pointer;">
+      <input type="checkbox" class="prep-check" id="chk2" onchange="saveChecklist()"> Solve 150+ DSA Problems (LeetCode / GFG)
+    </label>
+    <label style="display: block; margin: 10px 0; cursor: pointer;">
+      <input type="checkbox" class="prep-check" id="chk3" onchange="saveChecklist()"> Build 2 Full-Stack / Core Projects on GitHub
+    </label>
+    <label style="display: block; margin: 10px 0; cursor: pointer;">
+      <input type="checkbox" class="prep-check" id="chk4" onchange="saveChecklist()"> Revise Core Subjects (OS, DBMS, CN, OOPS)
+    </label>
+    <label style="display: block; margin: 10px 0; cursor: pointer;">
+      <input type="checkbox" class="prep-check" id="chk5" onchange="saveChecklist()"> Create an ATS-Friendly 1-Page Resume
+    </label>
+    <p id="progressText" style="margin-top: 15px; font-weight: bold; color: #1e40af;">Progress: 0% Ready</p>
+  </div>
+</section>
+
+    <button onclick="suggestCareer()">Get Recommendation</button>
+
+    <h3 id="result"></h3>
+</section>
+
+<script>
+function suggestCareer() {
+    let interest = document.getElementById("interest").value;
+
+    let careers = {
+        coding: "Software Developer or AI Engineer",
+        medical: "Doctor",
+        business: "Business Manager",
+        creative: "Graphic Designer",
+        security: "Cyber Security Expert"
+    };
+
+    if (interest === "") {
+        document.getElementById("result").innerHTML =
+        "Please select your interest!";
+    } else {
+        document.getElementById("result").innerHTML =
+        "Recommended Career: " + careers[interest];
+    }
+}
+</script>
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <input type="email" id="email" placeholder="Your Email" required>
+
+    <textarea id="message" placeholder="Your Message" required></textarea>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="formResult"></p>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formResult").innerHTML =
+        "Thank you! Your message has been submitted.";
+
+    this.reset();
+});
+</script>
+</section>
+
+<footer>
+    <p>© 2026 PathFinder | Career Guidance Website</p>
+</footer>
+<script src="script.js"></script>
+<!-- Roadmap Popup Modal -->
+  <div id="roadmapModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeRoadmap()">&times;</span>
+      <h2 id="modalTitle">Career Title</h2>
+      <p id="modalDesc" style="color: #555; margin-bottom: 15px;"></p>
+      <div id="modalDetails"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
